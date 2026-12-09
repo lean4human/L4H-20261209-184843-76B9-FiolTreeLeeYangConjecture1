@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite tree with vertex set $V$ and edge set $E$. Choose an orientation of each edge for specifying its two parts.",
+      "id": "finite-tree-and-edge-incidence",
+      "lean_fragment": "def FiolTreeLeeYang.IsTree {V E : Type} (src tgt : E → V) : Prop :=\n  (∀ i ∈ (Set.univ : Set E), src i ≠ tgt i) ∧\n  Function.Injective (fun i : (Set.univ : Set E) => s(src i, tgt i)) ∧\n  (SimpleGraph.fromEdgeSet\n    (Set.range fun i : (Set.univ : Set E) => s(src i, tgt i))).IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an integer $n_i\\ge 2$ for every edge $i$. Write $K_n=\\prod_{i\\in E}\\{1,\\ldots,n_i-1\\}$ for the set of admissible split configurations.",
+      "id": "positive-edge-totals-and-splits",
+      "lean_fragment": "def FiolTreeLeeYang.splits {E : Type} [Fintype E] [DecidableEq E]\n    (n : E → ℕ) : Finset (E → ℕ) :=\n  Fintype.piFinset (fun i => Finset.Icc 1 (n i - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\in K_n$, put $k_i$ at the source and $n_i-k_i$ at the target of edge $i$, and let $m_v(k)$ be the sum of the parts at vertex $v$.",
+      "id": "endpoint-parts-and-vertex-mass",
+      "lean_fragment": "def FiolTreeLeeYang.mass {V E : Type} [Fintype V] [DecidableEq V]\n    [Fintype E] [DecidableEq E] (src tgt : E → V)\n    (n k : E → ℕ) (v : V) : ℕ :=\n  (∑ i ∈ Finset.univ.filter (fun i => src i = v), k i) +\n  (∑ i ∈ Finset.univ.filter (fun i => tgt i = v), (n i - k i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho:K_n\\to\\mathbb R_{>0}$ be an arbitrary joint weight",
+      "id": "strictly-positive-joint-weights",
+      "lean_fragment": "    ∀ (rho : (E → ℕ) → ℝ), (∀ k ∈ FiolTreeLeeYang.splits n, 0 < rho k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a spin assignment $\\sigma$, let $e_{\\pm}(\\sigma)$ be the number of edges whose endpoints have opposite spins. Form the polynomial\n\n$$\nP_{T,n,\\rho}(\\tau,x)=\n\\sum_{k\\in K_n}\\rho(k)\n\\sum_{\\sigma:V\\to\\{\\uparrow,\\downarrow\\}}\n\\tau^{e_{\\pm}(\\sigma)}x^{\\sum_{v:\\,\\sigma(v)=\\uparrow}m_v(k)}.\n$$",
+      "id": "spin-configurations-and-polynomial",
+      "lean_fragment": "noncomputable def FiolTreeLeeYang.treePoly {V E : Type} [Fintype V] [DecidableEq V]\n    [Fintype E] [DecidableEq E] (src tgt : E → V)\n    (n : E → ℕ) (rho : (E → ℕ) → ℝ) (tau : ℝ) : Polynomial ℝ :=\n  ∑ k ∈ FiolTreeLeeYang.splits n, C (rho k) *\n    (∑ st : V → Bool,\n      C (tau ^ (Finset.univ.filter (fun i => st (src i) ≠ st (tgt i))).card) *\n        X ^ (∑ v ∈ Finset.univ.filter (fun v => st v = true),\n          FiolTreeLeeYang.mass src tgt n k v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\tau$ be real with $-1\\le\\tau\\le 1$",
+      "id": "closed-real-parameter-interval",
+      "lean_fragment": "∀ tau ∈ Set.Icc (-1 : ℝ) 1, ∀ z : ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every choice of the data above, every complex zero $z$ of $P_{T,n,\\rho}(\\tau,x)$ satisfies $|z|=1$.",
+      "id": "parameter-and-complex-unit-circle",
+      "lean_fragment": "    ∀ tau ∈ Set.Icc (-1 : ℝ) 1, ∀ z : ℂ,\n      ((FiolTreeLeeYang.treePoly src tgt n rho tau).map\n        (algebraMap ℝ ℂ)).IsRoot z → ‖z‖ = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b1f72ed3e759b0f581810867d085bff1f2bb94d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the universal root condition on the domain of nonempty positive splits. It makes the endpoint convention, split support, real parameter interval and complex root predicate explicit. The fixed TrureTuring declaration refutes the proposition on a three-vertex path.",
+      "credit": "Bartomeu Fiol, Jairo Martínez-Montoya and Alan Rios Fukelman posed Conjecture 1 and proved the one-edge case in §2.2 of arXiv:2006.06379v2. The general joint-weight refutation is credited to the fixed TrureTuring declaration QuiverTreeIsingRefutation.result.",
+      "motivation": "A fixed split yields an Ising-type polynomial with vertex-dependent masses. The conjecture asks whether unit-circle root location survives mixing the split polynomials with arbitrary positive joint weights. This mixing occurs in the tree expansion of the planar free energy.",
+      "statement": "For a spin assignment $\\sigma$, let $e_{\\pm}(\\sigma)$ be the number of edges whose endpoints have opposite spins. Form the polynomial\n\n$$\nP_{T,n,\\rho}(\\tau,x)=\n\\sum_{k\\in K_n}\\rho(k)\n\\sum_{\\sigma:V\\to\\{\\uparrow,\\downarrow\\}}\n\\tau^{e_{\\pm}(\\sigma)}x^{\\sum_{v:\\,\\sigma(v)=\\uparrow}m_v(k)}.\n$$\n\nThe conjecture asserts that for every choice of the data above, every complex zero $z$ of $P_{T,n,\\rho}(\\tau,x)$ satisfies $|z|=1$.",
+      "title": "Fiol–Martínez-Montoya–Rios Fukelman Conjecture 1 on the Lee–Yang property for trees"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了正拆分非空的边总量范围、端点份额、实参数闭区间及复零点判据。TrureTuring 的固定声明用三顶点路径否证这一全称命题。",
+      "credit": "Bartomeu Fiol、Jairo Martínez-Montoya 和 Alan Rios Fukelman 在 arXiv:2006.06379v2 第 2.2 节提出猜想 1 并证明单边情形。任意正联合权重情形的形式化否证归于 TrureTuring 的固定声明 QuiverTreeIsingRefutation.result。",
+      "motivation": "固定拆分给出顶点质量各异的伊辛型多项式。猜想询问以任意正联合权重混合这些拆分多项式后，零点是否仍都在单位圆上。平面自由能的树展开中出现了这类混合。",
+      "statement": "对每个自旋配置 $\\sigma$，记两端自旋不同的边数为 $e_{\\pm}(\\sigma)$，并定义多项式\n\n$$\nP_{T,n,\\rho}(\\tau,x)=\n\\sum_{k\\in K_n}\\rho(k)\n\\sum_{\\sigma:V\\to\\{\\uparrow,\\downarrow\\}}\n\\tau^{e_{\\pm}(\\sigma)}x^{\\sum_{v:\\,\\sigma(v)=\\uparrow}m_v(k)}.\n$$\n\n猜想断言，对每组满足上述假设的数据，$P_{T,n,\\rho}(\\tau,x)$ 的每个复零点 $z$ 都满足 $|z|=1$。",
+      "title": "Fiol–Martínez-Montoya–Rios Fukelman 关于树的李–杨性质的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184843-76B9-FiolTreeLeeYangConjecture1",
+  "review_scope": {
+    "boundary_cases": "Total two permits the split one plus one. The parameter interval includes minus one, zero and one. The zero-edge singleton has one empty split and yields a positive constant. A positive total of one on an existing edge would yield an empty split sum, which the admissible domain excludes.",
+    "correspondence": {
+      "conclusion": "For every admissible input, a complex root of the real-coefficient polynomial after mapping coefficients to the complex numbers has norm one.",
+      "correspondence": "The finite split product and Boolean state sum give equation (2.30), with the product of powers at up-spin vertices written as a single power. Reversing the chosen arrows relates the endpoint convention to §2.1. Extending the weight to all assignments has no effect on its support.",
+      "definitions": "Take a finite undirected tree with oriented edge labels. Each coordinate of a split assigns its first part to the source and its positive complement to the target. Vertex masses sum incident parts. The spin weight uses the disagreement count and the sum of up-spin masses.",
+      "hypotheses": "The tree has no loops or duplicate unordered edges. Each edge total is at least two, the weight is positive on every admissible split tuple and the real parameter is in the closed interval from minus one to one.",
+      "reviewer": "site-review-wv4PYF7wIs7mgF-GG6lezBiqPnwhRe7FdI5ooDgFVW4",
+      "scope": "This is Conjecture 1 on individual trees with arbitrary positive joint weights on nonempty positive split ranges. The paper proves the one-edge case. The fixed TrureTuring result refutes the universal claim in this range.",
+      "source_statement": "Fiol, Martínez-Montoya and Rios Fukelman, arXiv:2006.06379v2, §2.2, printed page 14 (PDF page 15), Conjecture 1. Equation (2.30) and the three construction steps on printed page 13 fix its polynomial and split domain."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines its incidence, splits, masses and polynomial directly. The later disproof uses the separately pinned TrureTuring declaration, subject to problem-repository CI.",
+    "domains": "Vertices and edge labels have finite types with decidable equality. Totals, split parts, masses and exponents are natural numbers. Weights and tau are real. Root values are complex.",
+    "nonvacuity": "For every admitted total assignment one can take all first parts equal to one and use the constant positive weight one. On any tree with an edge each mass is positive, so the all-down states give a strictly positive constant coefficient and the all-up states a strictly positive coefficient at the total exponent.",
+    "preparer": "site-publication-8b1f72ed3e759b0f581810867d085bff1f2bb94d",
+    "reviewer": "site-review-wv4PYF7wIs7mgF-GG6lezBiqPnwhRe7FdI5ooDgFVW4",
+    "source_sha256": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae",
+    "target_digest": "4762d8e2562e02644b9680b7d2794bcad0ec2098a0f9a886ad3d796fc2260c04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartomeu Fiol",
+      "Jairo Martínez-Montoya",
+      "Alan Rios Fukelman"
+    ],
+    "locator": "arXiv:2006.06379v2, §2.2, Conjecture 1, printed p. 14 (PDF p. 15). Tree and split definitions and equations (2.29)–(2.30) on printed p. 13.",
+    "path": "README.md",
+    "prior_credit": "Fiol, Martínez-Montoya and Rios Fukelman formulated Conjecture 1 and proved the one-edge case in §2.2, equations (2.32)–(2.33), using the Lakatos–Losonczi criterion. The fixed TrureTuring declaration QuiverTreeIsingRefutation.result gives a formal refutation with strictly positive joint weights on a three-vertex path.",
+    "revision": "8b1f72ed3e759b0f581810867d085bff1f2bb94d",
+    "sha256": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae"
+  },
+  "source_digest": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae",
+  "sources": {
+    "README.md": {
+      "sha256": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset Polynomial SimpleGraph\n\n/-- The labelled edges represent exactly the edges of an undirected tree. -/\ndef FiolTreeLeeYang.IsTree {V E : Type} (src tgt : E → V) : Prop :=\n  (∀ i ∈ (Set.univ : Set E), src i ≠ tgt i) ∧\n  Function.Injective (fun i : (Set.univ : Set E) => s(src i, tgt i)) ∧\n  (SimpleGraph.fromEdgeSet\n    (Set.range fun i : (Set.univ : Set E) => s(src i, tgt i))).IsTree\n\n/-- The split index chooses one positive part at the source of each edge. -/\ndef FiolTreeLeeYang.splits {E : Type} [Fintype E] [DecidableEq E]\n    (n : E → ℕ) : Finset (E → ℕ) :=\n  Fintype.piFinset (fun i => Finset.Icc 1 (n i - 1))\n\n/-- The mass of a vertex is the sum of the parts at its incident endpoints. -/\ndef FiolTreeLeeYang.mass {V E : Type} [Fintype V] [DecidableEq V]\n    [Fintype E] [DecidableEq E] (src tgt : E → V)\n    (n k : E → ℕ) (v : V) : ℕ :=\n  (∑ i ∈ Finset.univ.filter (fun i => src i = v), k i) +\n  (∑ i ∈ Finset.univ.filter (fun i => tgt i = v), (n i - k i))\n\n/-- The sum over edge splits and spin states in equation (2.30). -/\nnoncomputable def FiolTreeLeeYang.treePoly {V E : Type} [Fintype V] [DecidableEq V]\n    [Fintype E] [DecidableEq E] (src tgt : E → V)\n    (n : E → ℕ) (rho : (E → ℕ) → ℝ) (tau : ℝ) : Polynomial ℝ :=\n  ∑ k ∈ FiolTreeLeeYang.splits n, C (rho k) *\n    (∑ st : V → Bool,\n      C (tau ^ (Finset.univ.filter (fun i => st (src i) ≠ st (tgt i))).card) *\n        X ^ (∑ v ∈ Finset.univ.filter (fun v => st v = true),\n          FiolTreeLeeYang.mass src tgt n k v))\n\n/-- Conjecture 1 of Fiol, Martínez-Montoya and Rios Fukelman on admissible splits. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]\n    (src tgt : E → V),\n    FiolTreeLeeYang.IsTree src tgt →\n    ∀ (n : E → ℕ), (∀ i, 2 ≤ n i) →\n    ∀ (rho : (E → ℕ) → ℝ), (∀ k ∈ FiolTreeLeeYang.splits n, 0 < rho k) →\n    ∀ tau ∈ Set.Icc (-1 : ℝ) 1, ∀ z : ℂ,\n      ((FiolTreeLeeYang.treePoly src tgt n rho tau).map\n        (algebraMap ℝ ℂ)).IsRoot z → ‖z‖ = 1\n",
+    "state": "preparing",
+    "target_digest": "4762d8e2562e02644b9680b7d2794bcad0ec2098a0f9a886ad3d796fc2260c04"
+  },
+  "target_id": "proposition"
+}

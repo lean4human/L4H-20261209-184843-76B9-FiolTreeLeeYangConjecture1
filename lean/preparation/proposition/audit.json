@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-vertex tree is represented with an empty edge type. A loop or repeated unordered endpoint is excluded by the explicit incidence fields.",
+      "clause": "finite-tree-and-edge-incidence",
+      "conclusion": "The unit-circle assertion ranges over each tree and edge orientation described by the finite data.",
+      "definitions": "The support graph takes the range of unordered endpoint pairs. Looplessness and injectivity make the edge labels correspond bijectively to actual edges.",
+      "dependencies": "Fintype supplies the finite types. The edge-range graph and SimpleGraph.IsTree give the underlying undirected graph and its tree condition.",
+      "hypotheses": "The two endpoint maps must describe a simple undirected tree. The chosen direction records which split part is assigned to which endpoint.",
+      "nonvacuity": "A two-vertex single-edge tree and the three-vertex path are both represented by the hypotheses.",
+      "quantifiers": "The target quantifies over finite vertex and edge types and every pair of endpoint maps on those types.",
+      "scope_and_credit": "The finite Ising graph is introduced in §2.2 on printed page 12. The positive split construction on page 13 specializes it to trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At total two the only admissible part is one. An edge of total one gives an empty split product and hence a zero polynomial if such a total is allowed.",
+      "clause": "positive-edge-totals-and-splits",
+      "conclusion": "The outer polynomial sum includes each simultaneous admissible split exactly once.",
+      "definitions": "Fintype.piFinset forms the cartesian product of the inclusive natural-number intervals from one through the respective total minus one.",
+      "dependencies": "FiolTreeLeeYang.splits uses Finset.Icc and Fintype.piFinset. The target uses the same split set in the positivity premise and the outer sum.",
+      "hypotheses": "The frozen total bound is at least two on each edge so that the two endpoint parts can both be strictly positive.",
+      "nonvacuity": "Choosing the first part equal to one on every edge gives an admissible configuration, including the unique empty choice for a singleton tree.",
+      "quantifiers": "The total assignment ranges over every function from edge labels to natural numbers satisfying the pointwise lower bound at Target.lean line 40.",
+      "scope_and_credit": "Conjecture 1 says positive integer totals. Steps 1–2 on printed page 13 and equation (2.30) specify the operative positive-split range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a leaf the mass is its single incident part. At an isolated singleton vertex both incident sums are empty and produce mass zero.",
+      "clause": "endpoint-parts-and-vertex-mass",
+      "conclusion": "The resulting mass is precisely the vertex exponent contributed when that vertex is assigned spin up.",
+      "definitions": "One filtered sum adds first parts at source endpoints and a second sum adds complementary parts at target endpoints.",
+      "dependencies": "Finite endpoint filters and decidable vertex equality implement the incident sums used in the exponent of treePoly.",
+      "hypotheses": "The split range makes natural subtraction coincide with the ordinary positive complementary part on each edge.",
+      "nonvacuity": "On a tree with an edge each vertex has an incident edge, so each mass is positive for every admissible split.",
+      "quantifiers": "For every admissible split and every vertex the mass includes all incident edge parts.",
+      "scope_and_credit": "Step 3 on printed page 13 assigns the sum of the endpoint parts. Reversing the chosen arrows identifies the frozen convention with §2.1 on printed page 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the all-total-two assignment there is one configuration and a positive scalar weight. Values outside the split set have no effect.",
+      "clause": "strictly-positive-joint-weights",
+      "conclusion": "The coefficient of each split contribution is its own positive joint weight in the sum defining the conjectured polynomial.",
+      "definitions": "Lean extends the function domain to all natural-valued edge assignments, and treePoly evaluates it on members of the split set.",
+      "dependencies": "FiolTreeLeeYang.splits specifies where positivity is checked. The outer sum multiplies the spin polynomial by Polynomial.C of the weight.",
+      "hypotheses": "Strict positivity holds at every admissible configuration. The weight can depend jointly on all split coordinates.",
+      "nonvacuity": "The constant function one satisfies the positivity premise on every admissible split set.",
+      "quantifiers": "One real-valued function ranges over simultaneous split tuples. The positivity premise quantifies over all admissible tuples.",
+      "scope_and_credit": "Equation (2.30) and its distribution sentence on printed page 13 permit an arbitrary joint weight. Equation (2.31) gives a specific physical specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At tau zero the zero-disagreement contributions use the zeroth power. At tau minus one each sign is determined by the disagreement parity.",
+      "clause": "spin-configurations-and-polynomial",
+      "conclusion": "Each summand has coefficient rho times tau to the disagreement count and exponent equal to the sum of masses at up-spin vertices.",
+      "definitions": "Boolean true represents spin up. The filtered edge cardinality counts opposite-spin endpoints. The sum of the up-spin masses gives the power of X.",
+      "dependencies": "The definition uses finite sums, Finset filters, vertex masses and the constant and indeterminate constructors of Polynomial over the reals.",
+      "hypotheses": "The polynomial takes the finite tree, its fixed total assignment, the joint weight function and a real parameter as input.",
+      "nonvacuity": "For a tree with an edge all masses are positive. The all-down state supplies a positive constant coefficient after summation over nonempty split support.",
+      "quantifiers": "The outer sum ranges over every admissible split tuple and the inner sum ranges over all assignments of a Boolean spin to every vertex.",
+      "scope_and_credit": "Equations (2.29)–(2.30) give a product over up-spin vertices. The frozen exponent sums their powers of the same indeterminate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints occur in the allowed interval. The real parameter zero is also included and uses the usual zeroth power.",
+      "clause": "closed-real-parameter-interval",
+      "conclusion": "At each allowed parameter, the stated condition concerns complex zeros of the polynomial evaluated at that parameter.",
+      "definitions": "Membership in Set.Icc on the real numbers denotes the simultaneous lower and upper weak inequalities.",
+      "dependencies": "The target uses the real order inherited by Set.Icc and the natural power of tau in the polynomial coefficient.",
+      "hypotheses": "The real parameter must be at least minus one and at most one.",
+      "nonvacuity": "The interval contains minus one, zero and one, so the quantification over parameters is nonempty.",
+      "quantifiers": "After fixing an admissible tree, totals and weights, every real tau in the interval is quantified before every complex z.",
+      "scope_and_credit": "Section 2.2 states the Lee–Yang parameter interval on printed page 13 and uses the same bound after equation (2.32).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both tau endpoints are included. All roots are subject to the implication, including roots of higher multiplicity.",
+      "clause": "parameter-and-complex-unit-circle",
+      "conclusion": "The conclusion requires the complex norm of each root to equal one, which is exactly membership in the unit circle.",
+      "definitions": "The real polynomial maps its coefficients to the complex numbers. IsRoot expresses that evaluation at z gives zero.",
+      "dependencies": "The target uses Set.Icc, algebraMap from the reals to the complex numbers, Polynomial.IsRoot and the complex norm.",
+      "hypotheses": "The closed interval contains both endpoints. The final implication assumes that z is a root of that same polynomial.",
+      "nonvacuity": "The allowed data include nonconstant one-edge polynomials. The singleton-tree polynomial is a positive constant and has an empty root set.",
+      "quantifiers": "The target quantifies over every real tau in the closed interval and over every complex z for each admitted tree, total assignment and weight.",
+      "scope_and_credit": "Conjecture 1 on printed page 14 asserts this root condition for any tree. Equations (2.32)–(2.33) prove just the single-edge case in the paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edc41ca77e4c788777592093f93ffd6dc36f3ff7ba7da1460f1d9b235b7d381e",
+  "repository": "lean4human/L4H-20261209-184843-76B9-FiolTreeLeeYangConjecture1",
+  "reviewer_operation": "site-review-wv4PYF7wIs7mgF-GG6lezBiqPnwhRe7FdI5ooDgFVW4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven exact frozen-manuscript excerpts and frozen Lean fragments cover the entire conjecture: finite tree incidence, admissible positive splits, incident masses, arbitrary joint weights, the split and spin polynomial, the closed real parameter interval, and the complex-root assertion. The parameter premise is in Target.lean line 42 and the manuscript assumptions on line 22. The total premise is in Target.lean line 40. The stipulated split range makes explicit the positive endpoint decomposition of equation (2.30), within the positive-integer wording of Conjecture 1. The source authors proved the one-edge case in equations (2.32)–(2.33). The registered proof obligation is the universal conjecture, with the negation available as the disproof route.",
+  "source_digest": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae",
+  "target_id": "proposition"
+}

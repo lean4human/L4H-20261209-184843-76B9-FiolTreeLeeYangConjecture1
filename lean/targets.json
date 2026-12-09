@@ -24,6 +24,30 @@
           "value": "该问题检验顶点质量随拆分改变时，对各固定配置的多项式作正权求和是否仍能保持单位圆零点性质。平面自由能的树展开中出现了这类求和。"
         }
       },
+      "review": {
+        "boundary_cases": "Total two permits the split one plus one. The parameter interval includes minus one, zero and one. The zero-edge singleton has one empty split and yields a positive constant. A positive total of one on an existing edge would yield an empty split sum, which the admissible domain excludes.",
+        "correspondence": {
+          "conclusion": "For every admissible input, a complex root of the real-coefficient polynomial after mapping coefficients to the complex numbers has norm one.",
+          "correspondence": "The finite split product and Boolean state sum give equation (2.30), with the product of powers at up-spin vertices written as a single power. Reversing the chosen arrows relates the endpoint convention to §2.1. Extending the weight to all assignments has no effect on its support.",
+          "definitions": "Take a finite undirected tree with oriented edge labels. Each coordinate of a split assigns its first part to the source and its positive complement to the target. Vertex masses sum incident parts. The spin weight uses the disagreement count and the sum of up-spin masses.",
+          "hypotheses": "The tree has no loops or duplicate unordered edges. Each edge total is at least two, the weight is positive on every admissible split tuple and the real parameter is in the closed interval from minus one to one.",
+          "reviewer": "site-review-wv4PYF7wIs7mgF-GG6lezBiqPnwhRe7FdI5ooDgFVW4",
+          "scope": "This is Conjecture 1 on individual trees with arbitrary positive joint weights on nonempty positive split ranges. The paper proves the one-edge case. The fixed TrureTuring result refutes the universal claim in this range.",
+          "source_statement": "Fiol, Martínez-Montoya and Rios Fukelman, arXiv:2006.06379v2, §2.2, printed page 14 (PDF page 15), Conjecture 1. Equation (2.30) and the three construction steps on printed page 13 fix its polynomial and split domain."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines its incidence, splits, masses and polynomial directly. The later disproof uses the separately pinned TrureTuring declaration, subject to problem-repository CI.",
+        "domains": "Vertices and edge labels have finite types with decidable equality. Totals, split parts, masses and exponents are natural numbers. Weights and tau are real. Root values are complex.",
+        "evidence": {
+          "audit_sha256": "c7eaf9dd4e97ad6873faefd3076c54440e9a932025b21080a803b1c99bf710d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edc41ca77e4c788777592093f93ffd6dc36f3ff7ba7da1460f1d9b235b7d381e"
+        },
+        "nonvacuity": "For every admitted total assignment one can take all first parts equal to one and use the constant positive weight one. On any tree with an edge each mass is positive, so the all-down states give a strictly positive constant coefficient and the all-up states a strictly positive coefficient at the total exponent.",
+        "preparer": "site-publication-8b1f72ed3e759b0f581810867d085bff1f2bb94d",
+        "reviewer": "site-review-wv4PYF7wIs7mgF-GG6lezBiqPnwhRe7FdI5ooDgFVW4",
+        "source_sha256": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae",
+        "target_digest": "4762d8e2562e02644b9680b7d2794bcad0ec2098a0f9a886ad3d796fc2260c04"
+      },
       "source": {
         "authors": [
           "Bartomeu Fiol",
@@ -36,7 +60,7 @@
         "revision": "8b1f72ed3e759b0f581810867d085bff1f2bb94d",
         "sha256": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4762d8e2562e02644b9680b7d2794bcad0ec2098a0f9a886ad3d796fc2260c04"
     }
   }
