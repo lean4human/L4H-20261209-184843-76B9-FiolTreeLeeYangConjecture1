@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184843-76B9-FiolTreeLeeYangConjecture1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a spin assignment $\\sigma$, let $e_{\\pm}(\\sigma)$ be the number of edges whose endpoints have opposite spins. Form the polynomial\n\n$$\nP_{T,n,\\rho}(\\tau,x)=\n\\sum_{k\\in K_n}\\rho(k)\n\\sum_{\\sigma:V\\to\\{\\uparrow,\\downarrow\\}}\n\\tau^{e_{\\pm}(\\sigma)}x^{\\sum_{v:\\,\\sigma(v)=\\uparrow}m_v(k)}.\n$$\n\nThe conjecture asserts that for every choice of the data above, every complex zero $z$ of $P_{T,n,\\rho}(\\tau,x)$ satisfies $|z|=1$.",
+          "title": "Fiol–Martínez-Montoya–Rios Fukelman Conjecture 1 on the Lee–Yang property for trees",
+          "value": "The question asks whether the unit-circle zero property for fixed configurations survives a positive weighted sum over splits that change the vertex masses. Such sums occur in the tree expansion of the planar free energy."
+        },
+        "zh": {
+          "statement": "对每个自旋配置 $\\sigma$，记两端自旋不同的边数为 $e_{\\pm}(\\sigma)$，并定义多项式\n\n$$\nP_{T,n,\\rho}(\\tau,x)=\n\\sum_{k\\in K_n}\\rho(k)\n\\sum_{\\sigma:V\\to\\{\\uparrow,\\downarrow\\}}\n\\tau^{e_{\\pm}(\\sigma)}x^{\\sum_{v:\\,\\sigma(v)=\\uparrow}m_v(k)}.\n$$\n\n猜想断言，对每组满足上述假设的数据，$P_{T,n,\\rho}(\\tau,x)$ 的每个复零点 $z$ 都满足 $|z|=1$。",
+          "title": "Fiol–Martínez-Montoya–Rios Fukelman 关于树的李–杨性质的猜想 1",
+          "value": "该问题检验顶点质量随拆分改变时，对各固定配置的多项式作正权求和是否仍能保持单位圆零点性质。平面自由能的树展开中出现了这类求和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartomeu Fiol",
+          "Jairo Martínez-Montoya",
+          "Alan Rios Fukelman"
+        ],
+        "locator": "arXiv:2006.06379v2, §2.2, Conjecture 1, printed p. 14 (PDF p. 15). Tree and split definitions and equations (2.29)–(2.30) on printed p. 13.",
+        "path": "README.md",
+        "prior_credit": "Fiol, Martínez-Montoya and Rios Fukelman formulated Conjecture 1 and proved the one-edge case in §2.2, equations (2.32)–(2.33), using the Lakatos–Losonczi criterion. The fixed TrureTuring declaration QuiverTreeIsingRefutation.result gives a formal refutation with strictly positive joint weights on a three-vertex path.",
+        "revision": "8b1f72ed3e759b0f581810867d085bff1f2bb94d",
+        "sha256": "34d7cb9c591e343060dd9668ac2c1c1dc3769a0f2f078750a57a9dd02344e5ae"
+      },
+      "state": "preparing",
+      "target_digest": "4762d8e2562e02644b9680b7d2794bcad0ec2098a0f9a886ad3d796fc2260c04"
+    }
+  }
 }
